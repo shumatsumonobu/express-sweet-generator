@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 CLI generator for Express Sweet applications. Scaffolds full-stack Express apps with authentication, Sequelize ORM, Handlebars views, and Tailwind CSS. Supports both CommonJS (CJS) and ECMAScript Modules (ESM) output formats.
 
-- **Current version**: v5.1.1 (targets express-sweet v5.1)
+- **Current version**: v6.0.0 (targets express-sweet v6.0)
+- **Node.js**: 26.14 or later, for both the generator and generated apps (`engines` in `package.json` and `templates/*/package.json.ejs`)
 - **CLI entry point**: `bin/express-sweet-cli.js` (CommonJS)
 
 ## Architecture

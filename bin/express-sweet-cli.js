@@ -135,7 +135,7 @@ function confirm(message, callback) {
 function createApplication(appName, installDir) {
   console.log();
 
-  const output = program.opts().output === 'esm' ? 'esm' : 'cjs';
+  const output = program.opts().output;
   const templateDir = path.join(__dirname, '..', `templates/${output}`);
 
   // Copy templates to the target directory and log each file
@@ -316,6 +316,15 @@ function renderTemplate(outputFilePath, templateVariables) {
  * Resolves the target directory, checks its state, and initiates application generation.
  */
 function main() {
+  // Validated here rather than with Commander's choices(): Commander expects process.exit
+  // not to return, but gracefulExit returns and exits once stdout and stderr drain.
+  const output = program.opts().output;
+  if (output !== 'esm' && output !== 'cjs') {
+    console.error(`error: option '-o, --output <output>' argument '${output}' is invalid. Allowed choices are esm, cjs.`);
+    gracefulExit(1);
+    return;
+  }
+
   const installDir = program.args[0] || '.';
   const appName = deriveAppName(path.resolve(installDir)) || 'myapp';
 
@@ -370,7 +379,7 @@ program
   .name('express-sweet')
   .version(version)
   .usage('[options] [dir]')
-  .option('-o, --output <output>', 'add output <module> support (esm|cjs) (defaults to cjs)')
+  .option('-o, --output <output>', 'module format of the generated app: esm or cjs', 'cjs')
   .option('-f, --force', 'force on non-empty directory')
   .argument('[dir]', 'directory to create the app in')
   .parse(process.argv);

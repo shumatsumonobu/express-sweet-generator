@@ -7,10 +7,17 @@
     "start": "node app.js",
     "setup": "node setup.js"
   },
+  "engines": {
+    "node": ">=26.14.0"
+  },
   "dependencies": {
     "express": "^5.3.0",
-    "express-sweet": "^5.1.1",
+    "express-sweet": "^6.0.0",
     "sequelize": "^6.37.8",
     "sqlite3": "^5.1.7"
+  },
+  "overrides": {
+    "tar": "^8.1.10",
+    "node-gyp": "^13.2.0"
   }
 }

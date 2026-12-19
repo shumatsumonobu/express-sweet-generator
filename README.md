@@ -27,7 +27,8 @@ No build tools, no boilerplate, no decision fatigue. Just a working app.
 
 | Layer | Technology |
 |-------|------------|
-| Framework | [Express Sweet](https://github.com/shumatsumonobu/express-sweet) v5 on Express.js |
+| Runtime | [Node.js](https://nodejs.org/) 26.14 or later |
+| Framework | [Express Sweet](https://github.com/shumatsumonobu/express-sweet) v6 on Express.js |
 | Auth | Passport.js (local strategy + session) |
 | Database | SQLite via Sequelize (swap to MySQL/PostgreSQL anytime) |
 | Views | Handlebars with 37 built-in helpers |
@@ -45,6 +46,8 @@ No build tools, no boilerplate, no decision fatigue. Just a working app.
 | ![New Person](screenshots/new-person.png) | ![Edit Profile](screenshots/edit-profile.png) | ![Change Your Look](screenshots/avatar.png) |
 
 ## Installation
+
+Requires Node.js 26.14 or later, the version express-sweet 6 requires.
 
 ```bash
 npm install -g express-sweet-generator
@@ -71,13 +74,17 @@ Open `http://localhost:3000` and sign in with `kai@example.com` / `password123`.
 ## Command Options
 
 ```
-express-sweet [options] [dir]
+Usage: express-sweet [options] [dir]
+
+Arguments:
+  dir                    directory to create the app in
 
 Options:
-  -o, --output <output>   Module format: esm or cjs (default: cjs)
-  -f, --force             Force creation in a non-empty directory
-  -V, --version           Display version number
-  -h, --help              Display help for command
+  -V, --version          output the version number
+  -o, --output <output>  module format of the generated app: esm or cjs
+                         (default: "cjs")
+  -f, --force            force on non-empty directory
+  -h, --help             display help for command
 ```
 
 ## What's Inside

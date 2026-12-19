@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
+## [6.0.0] - 2026-12-19
+
+### Breaking Changes
+
+- **Node.js 26.14 or later is required** — Generated apps depend on `express-sweet@^6.0.0`, which requires Node.js 26.14. The generated `package.json` and the generator's own `package.json` now declare `"engines": {"node": ">=26.14.0"}`.
+- **express-sweet v6** — See the [express-sweet changelog](https://github.com/shumatsumonobu/express-sweet/blob/main/CHANGELOG.md) for every change. Of its breaking changes, none required a template change: the template's `allow_unauthenticated` already lists `/login`, no template reads `app.locals`, and no template passes a locale to `formatDate`.
+
+### Fixed
+
+- **The upload middleware applies only to `/profile/avatar`** — `config/upload.js` compared `req.path` with `/`, which is the path of every route file's root, so a multipart `POST` to `/users` or `/login` was also handed to Multer. It now compares `req.baseUrl`, the URL of the route file, with `/profile/avatar`.
+- **An invalid `--output` is rejected** — `-o` with a value other than `esm` or `cjs`, such as `-o ems`, generated a CommonJS app without a warning. It now prints an error and exits with code 1 without creating anything.
+
+### Security
+
+- **sqlite3's vulnerable dependencies are overridden** — The generated `package.json` now has `"overrides"` that replace tar 6.2.1 with 8.1.10 and node-gyp 8.4.1 with 13.2.0, the dependencies of sqlite3 5.1.7 behind 10 npm audit findings (1 critical, 3 high, 4 moderate, 2 low, in tar, node-gyp, cacache, make-fetch-happen, @npmcli/move-file, glob, rimraf, http-proxy-agent, @tootallnate/once and sqlite3 itself). sqlite3 itself stays on 5.1.7: 6.0.1 fixes them, but its prebuilt binary requires glibc 2.38, and on Amazon Linux 2023 (glibc 2.34) it fails to load with `GLIBC_2.38 not found`. With the overrides, sqlite3 5.1.7 still installs its prebuilt binary and the app works.
+
+### Changed
+
+- **CLI dependencies** — commander 14 → 15, ejs 5 → 7.
+- **Package description** — No longer mentions a Webpack frontend, which the generated app does not have.
+
+### Verified
+
+Both ESM and CommonJS apps were generated and run once each on Amazon Linux 2023 (glibc 2.34) with Node.js 26.15.1 and no compiler installed: `npm install`, `npm run setup`, sign in with a wrong and a correct password, the home page, user list, create, edit and delete (deleting yourself is refused), avatar upload, the 404 page, and sign out.
+
+### Known issues
+
+- **npm audit reports 3 moderate findings in a generated app** — All three are one uuid vulnerability, counted for uuid, Sequelize and express-sweet. Sequelize 6 pins `uuid@^8`, so it can only be fixed upstream.
+- **npm 11.21 warns about the sqlite3 install script** — `npm install` prints `sqlite3@5.1.7 ... install scripts not yet covered by allowScripts`. The script still runs and the app works. If a later npm stops running it, approve it with `npm install-scripts approve sqlite3`.
+
 ## [5.1.1] - 2026-11-18
 
 ### Changed
@@ -410,3 +440,5 @@ New projects get the new database architecture automatically. For existing proje
 [4.0.0]: https://github.com/shumatsumonobu/express-sweet-generator/compare/v3.0.1...v4.0.0
 [5.0.0]: https://github.com/shumatsumonobu/express-sweet-generator/compare/v4.0.0...v5.0.0
 [5.1.0]: https://github.com/shumatsumonobu/express-sweet-generator/compare/v5.0.0...v5.1.0
+[5.1.1]: https://github.com/shumatsumonobu/express-sweet-generator/compare/v5.1.0...v5.1.1
+[6.0.0]: https://github.com/shumatsumonobu/express-sweet-generator/compare/v5.1.1...v6.0.0
